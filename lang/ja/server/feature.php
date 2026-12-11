@@ -16,7 +16,7 @@ return [
         'heading' => '無効な GSL トークン',
         'description' => 'Gameserver Login Token（GSL トークン）が無効であるか、期限切れのようです。',
         'submit' => 'GSL トークンを更新',
-        'info' => '<x-filament::link href="https://steamcommunity.com/dev/managegameservers" target="_blank">新しいトークンを生成</x-filament::link>して以下に入力するか、完全に削除する場合はフィールドを空白のままにしてください。',
+        'info' => '<x-filament::link href="https://steamcommunity.com/dev/managegameservers" target="_blank">新しいトークンを作成</x-filament::link>し、下の欄に入力してください。サーバーにトークンが不要な場合は、欄を空にすると削除できます。',
         'updated' => 'GSL トークンを更新しました',
         'failed' => 'GSL トークンを更新できませんでした',
     ],

@@ -64,7 +64,7 @@ return [
     'force_ip_help' => 'すべての送信ネットワークトラフィックのソース IP をサーバーのプライマリポート割り当て IP に NAT します。ノード に複数のパブリック IP アドレスがある場合に必要なゲームで適切に動作させるために必要です。このオプションを有効にすると、この Egg を使用するサーバーの内部ネットワークが無効になり、同じノード上の他のサーバーに内部からアクセスできなくなります。',
     'tags' => 'タグ',
     'update_url' => '更新 URL',
-    'update_url_help' => 'URL は直接生の .json ファイルを指している必要があります',
+    'update_url_help' => '.json または .yaml ファイルの内容を直接取得できる URL を指定してください。',
     'add_image' => 'Docker イメージを追加',
     'docker_images' => 'Docker イメージ',
     'docker_name' => 'イメージ名',
@@ -104,7 +104,7 @@ return [
     'no_servers_help' => 'この Egg にサーバーが割り当てられていません',
 
     'update' => '更新|選択した項目を更新',
-    'updated' => 'Egg を更新しました|:count/:total 個の Egg を更新しました',
+    'updated' => '{1} Egg を更新しました|[0,*] :total 個中 :count 個の Egg を更新しました',
     'updated_failed' => ':count 件失敗',
     'updated_skipped' => ':count 件スキップ',
     'update_success' => ':egg を正常に更新しました',

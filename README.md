@@ -6,7 +6,7 @@ Pelican Panel 用の日本語翻訳プラグインです。
 
 このプラグインは [Pelican Panel](https://github.com/pelican/panel) に日本語ロケールを追加します。`category: language` プラグインとして、本体の `lang/en` に対応する翻訳ファイルを `lang/ja` 配下に提供します。
 
-このバージョン（0.2.5）は **Pelican Panel v1.0.0-rc.3** に対応しています。`lang/en` 全 42 ファイル・2,141 キーに対応し、プラグイン API バージョン 1 を明示しています。Pelican はまだ開発が活発なため、バージョン間で翻訳キーの追加・変更が発生することがあります。
+このバージョン（0.2.6）は **Pelican Panel v1.0.0 安定版** に対応しています。本体の `lang/en` にある 43 ファイル・2,303 キーを翻訳し、プラグイン API バージョン 1 を使用します。rc.3 を利用している場合は、日本語パック 0.2.5 を使用してください。
 
 ## インストール
 
@@ -43,13 +43,13 @@ php artisan view:clear
 
 ## 翻訳について
 
-翻訳は Pelican Panel の `lang/en` を基準に作成しています。UIラベルは簡潔な表現を、説明文は「だ・である調」を基本としています。Wings、Egg、API、Docker などの固有名詞・技術用語は英語表記のまま残しています。
+翻訳は Pelican Panel の `lang/en` を基準に作成しています。操作ラベルは簡潔にし、説明・通知は画面で読みやすい丁寧な表現にしています。Wings、Egg、API、Docker などの固有名詞・技術用語は英語表記のまま残しています。
 
 訳がおかしい、または不足しているキーがある場合は Issue を立てるか、Pull Request を送ってください。
 
 ## 翻訳の検証
 
-Pelican Panel v1.0.0-rc.3 のソースを用意して、次のコマンドでキーの過不足、プレースホルダー、複数形、HTML タグを確認できます。Pull Request と main への push 時にも同じ検証を実行します。
+Pelican Panel v1.0.0 のソースを用意して、次のコマンドでキーの過不足、プレースホルダー、複数形、HTML タグを確認できます。Pull Request と main への push 時にも同じ検証を実行します。
 
 ```sh
 php scripts/check-translations.php /path/to/panel/lang/en

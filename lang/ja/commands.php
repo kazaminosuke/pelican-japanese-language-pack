@@ -1,6 +1,19 @@
 <?php
 
 return [
+    'environment_check' => [
+        'check' => '確認項目',
+        'status' => '状態',
+        'details' => '詳細',
+        'passed' => '合格',
+        'warning' => '警告',
+        'failed' => '失敗',
+        'preflight_passed' => '事前チェックの全項目に合格しました。',
+        'preflight_failed' => '事前チェックに失敗しました。続行する前に、上記の問題を解消してください。',
+        'preflight_warning' => '一部の事前チェックに失敗しました。セットアップは続行しますが、パネルを使う前に問題を解消してください。',
+        'health_passed' => 'パネルの動作環境に問題はありません。',
+        'health_failed' => 'パネルの動作環境に問題があります。',
+    ],
     'appsettings' => [
         'comment' => [
             'author' => 'このパネルから送信されるメールの送信元として使用される、有効なメールアドレスを指定してください。',
