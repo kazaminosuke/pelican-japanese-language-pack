@@ -121,7 +121,7 @@ return [
     'view_console' => 'コンソールを表示',
     'no_log' => 'ログが利用できません',
     'select_backups' => 'バックアップを選択',
-    'warning_backups' => '転送されないバックアップは削除されることに注意してください。',
+    'warning_backups' => '転送されないバックアップは削除されます。',
     'tabs' => [
         'information' => '情報',
         'egg_configuration' => 'Egg 設定',
@@ -135,7 +135,7 @@ return [
         'server_unsuspend_help' => 'サーバーの停止を解除し、通常のユーザーアクセスを回復します。',
         'server_unsuspended' => 'サーバーの停止を解除しました',
         'error_server_delete' => 'サーバーを安全に削除できませんでした。',
-        'error_server_delete_body' => '強制削除が可能です。',
+        'error_server_delete_body' => '必要に応じて強制削除できます。',
         'create_failed' => 'サーバーを作成できませんでした',
         'invalid_port_range' => '無効なポート範囲',
         'invalid_port_range_body' => 'ポート範囲が有効な整数ではありません: :port',
