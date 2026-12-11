@@ -23,6 +23,67 @@ return [
         ],
         'exception' => '一部の要件が満たされていません',
     ],
+    'health' => [
+        'preflight_failed' => 'サーバーが一部の動作要件を満たしていません',
+        'php' => [
+            'label' => 'PHP バージョン',
+            'passed' => 'PHP :current は最小対応バージョン（:minimum）を満たしています。',
+            'failed' => 'PHP :current は最小対応バージョン（:minimum）を下回っています。',
+            'remediation' => '続行する前に PHP :minimum 以降をインストールしてください。',
+        ],
+        'extensions' => [
+            'label' => 'PHP 拡張機能',
+            'passed' => '必要な PHP 拡張機能はすべて利用できます。',
+            'failed' => '以下の PHP 拡張機能がありません: :extensions',
+            'remediation' => 'パネルの実行に使用している PHP に、不足している拡張機能をインストールしてください。',
+        ],
+        'database_extension' => [
+            'label' => 'データベース拡張機能',
+            'passed' => '必要な拡張機能 :extension は利用できます。',
+            'failed' => ':driver には PHP 拡張機能 :extension が必要です。',
+            'unsupported' => '設定されているデータベースドライバー「:driver」には対応していません。',
+            'unsupported_remediation' => 'DB_CONNECTION に sqlite、mariadb、mysql、pgsql のいずれかを設定してください。',
+        ],
+        'database' => [
+            'label' => 'データベース接続',
+        ],
+        'app_key' => [
+            'label' => 'アプリケーションキー',
+            'passed' => 'アプリケーションの暗号化キーは有効です。',
+            'failed' => 'アプリケーションの暗号化キーが未設定か無効です。',
+            'remediation' => '続行する前に php artisan key:generate を実行してください。',
+        ],
+        'migrations' => [
+            'label' => 'データベースのマイグレーション',
+            'passed' => 'すべてのデータベースマイグレーションが完了しています。',
+            'failed' => '未実行のデータベースマイグレーションが :count 件あります。',
+            'repository_missing' => 'マイグレーション履歴を保存するテーブルがありません。',
+            'exception' => 'マイグレーションの状態を確認できませんでした: :error',
+            'remediation' => 'php artisan migrate --force を実行し、エラーが出た場合は解消してください。',
+        ],
+        'cache' => [
+            'label' => 'キャッシュ',
+        ],
+        'admin' => [
+            'label' => '管理者アカウント',
+            'passed' => 'ルート管理者アカウントが 1 件以上あります。',
+            'failed' => 'ルート管理者アカウントがありません。',
+            'exception' => '管理者アカウントを確認できませんでした: :error',
+            'remediation' => 'インストーラーまたは php artisan p:user:make で管理者を作成してください。',
+        ],
+        'installed' => [
+            'label' => 'インストール状態',
+            'passed' => 'パネルはインストール済みとして記録されています。',
+            'failed' => 'パネルはインストール済みとして記録されていません。',
+            'remediation' => 'パネルを公開する前にインストールを完了してください。',
+        ],
+        'paths' => [
+            'label' => '書き込み権限',
+            'passed' => 'パネルは必要なすべてのパスに書き込めます。',
+            'failed' => '以下のパスに書き込めません: :paths',
+            'remediation' => '続行する前に、これらのパスへの書き込み権限を Web サーバーの実行ユーザーに付与してください。',
+        ],
+    ],
     'environment' => [
         'title' => '環境',
         'fields' => [
@@ -57,6 +118,7 @@ return [
             'password_help' => 'データベースユーザーのパスワード。空白でも可。',
         ],
         'exceptions' => [
+            'extension' => 'データベース拡張機能がありません',
             'connection' => 'データベース接続に失敗しました',
             'migration' => 'マイグレーションに失敗しました',
         ],

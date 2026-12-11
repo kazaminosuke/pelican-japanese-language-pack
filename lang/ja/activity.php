@@ -16,7 +16,7 @@ return [
         'token' => '二段階認証チャレンジを解決しました',
         'ip-blocked' => 'リスト外のIPアドレスからの <b>:identifier</b> へのリクエストはブロックされました。',
         'sftp' => [
-            'fail' => 'SFTPのログインに失敗しました',
+            'fail' => 'SFTP でのログインに失敗しました',
         ],
     ],
     'user' => [
@@ -32,6 +32,11 @@ return [
         'ssh-key' => [
             'create' => 'アカウントにSSHキー <b>:fingerprint</b> を追加しました。',
             'delete' => 'アカウントからSSHキー <b>:fingerprint</b> を削除しました。',
+        ],
+        'session' => [
+            'revoke' => 'デバイス <b>:device</b> をログアウトしました',
+            'revoke-all' => 'ほかの :count 台のデバイスをログアウトしました|ほかの :count 台のデバイスをログアウトしました',
+            'rename' => 'デバイス名を <b>:old</b> から <b>:new</b> に変更しました',
         ],
         'two-factor' => [
             'create' => '2段階認証を有効化',
@@ -54,6 +59,7 @@ return [
             'restore' => '<b>:name</b> バックアップを復元しました (削除されたファイル: <b>:truncate</b>)。',
             'restore-complete' => '<b>:name</b> バックアップの復元が完了しました。',
             'restore-failed' => '<b>:name</b> バックアップの復元を完了できませんでした。',
+            'restore-as-new' => '<b>:source</b> のバックアップからサーバーの復元を開始しました',
             'start' => '新しいバックアップ <b>:name</b> を開始しました。',
             'complete' => 'バックアップ <b>:name</b> を完了としてマークしました。',
             'fail' => '<b>:name</b> バックアップを失敗としてマークしました。',
@@ -67,26 +73,29 @@ return [
             'delete' => 'データベース <b>:name</b> を削除しました。',
         ],
         'file' => [
-            'compress' => '<b>:directory:files</b> を圧縮しました | <b>:directory</b> 内で <b>:count</b> 個のファイルを圧縮しました。',
+            'compress' => '{1} <b>:directory:files</b> を圧縮しました|[0,*] <b>:directory</b> 内で <b>:count</b> 個のファイルを圧縮しました。',
             'read' => '<b>:file</b> の内容を表示しました。',
             'copy' => '<b>:file</b> のコピーを作成しました。',
             'create-directory' => 'ディレクトリ <b>:directory:name</b> を作成しました。',
             'decompress' => '<b>:directory</b> 内で <b>:file</b> を解凍しました。',
-            'delete' => '<b>:directory:files</b> を削除しました | <b>:directory</b> 内の <b>:count</b> 個のファイルを削除しました。',
+            'delete' => '{1} <b>:directory:files</b> を削除しました|[0,*] <b>:directory</b> 内の <b>:count</b> 個のファイルを削除しました。',
             'download' => '<b>:file</b> をダウンロードしました。',
             'pull' => '<b>:url</b> から <b>:directory</b> にリモートファイルをダウンロードしました。',
-            'rename' => '<b>:from</b> を <b>:to</b> に移動/名前変更しました|<b>:directory</b> 内の <b>:count</b> 個のファイルを移動/名前変更しました',
+            'rename' => '{1} <b>:from</b> を <b>:to</b> に移動または名前を変更しました|[0,*] <b>:directory</b> 内の <b>:count</b> 個のファイルを移動または名前を変更しました',
             'write' => '<b>:file</b> に新しい内容を書き込みました。',
             'upload' => 'ファイルをアップロードしました。',
             'uploaded' => '<b>:directory:file</b> をアップロードしました。',
         ],
+        'files' => [
+            'uploaded' => '{1} <b>:directory:files</b> をアップロードしました|[0,*] <b>:directory</b> に <b>:count</b> 個のファイルをアップロードしました',
+        ],
         'sftp' => [
             'denied' => 'SFTPアクセスをブロックしました。',
-            'create' => '<b>:files</b> を作成しました | 新しいファイルを <b>:count</b> 個作成しました。',
-            'write' => '<b>:files</b> の内容を変更しました | <b>:count</b> 個のファイルの内容を変更しました。',
-            'delete' => '<b>:files</b> を削除しました | <b>:count</b> 個のファイルを削除しました。',
-            'create-directory' => '<b>:files</b> ディレクトリを作成しました | ディレクトリを <b>:count</b> 個作成しました。',
-            'rename' => '<b>:from</b> を <b>:to</b> にリネームまたは移動しました | <b>:count</b> 個のファイルをリネームまたは移動しました。',
+            'create' => '{1} <b>:files</b> を作成しました|[0,*] 新しいファイルを <b>:count</b> 個作成しました。',
+            'write' => '{1} <b>:files</b> の内容を変更しました|[0,*] <b>:count</b> 個のファイルの内容を変更しました。',
+            'delete' => '{1} <b>:files</b> を削除しました|[0,*] <b>:count</b> 個のファイルを削除しました。',
+            'create-directory' => '{1} <b>:files</b> ディレクトリを作成しました|[0,*] ディレクトリを <b>:count</b> 個作成しました。',
+            'rename' => '{1} <b>:from</b> を <b>:to</b> に名前を変更または移動しました|[0,*] <b>:count</b> 個のファイルを名前を変更または移動しました。',
         ],
         'allocation' => [
             'create' => 'サーバーに <b>:allocation</b> を追加しました。',

@@ -9,12 +9,15 @@ return [
     'permissions' => '権限',
     'in_use' => '使用中',
     'all' => '全て',
+    'none' => 'なし',
     'root_admin' => ':role はすべての権限を持っています',
     'root_admin_delete' => 'ルート管理者は削除できません',
     'users' => 'ユーザー',
     'nodes' => 'ノード',
     'nodes_hint' => '空白のままにすると全てのノードへのアクセスを許可します。',
+    'nodes_deleted_hint' => 'このロールのアクセス先に指定されていたノードが削除されたため、現在はどのノードにもアクセスできません。ノードを指定せずに保存すると、すべてのノードにアクセスできるようになります。',
 
+    // Permission section headings (RolePermissionModels enum + special permission groups)
     'models' => [
         'apiKey' => 'API キー',
         'allocation' => 'ポート割り当て',
@@ -34,6 +37,7 @@ return [
         'plugin' => 'プラグイン',
     ],
 
+    // Permission checkbox labels (RolePermissionPrefixes enum + model-specific/special prefixes)
     'permissions_list' => [
         'viewList' => '一覧表示',
         'view' => '表示',

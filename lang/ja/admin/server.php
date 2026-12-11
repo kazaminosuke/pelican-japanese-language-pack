@@ -5,6 +5,8 @@ return [
     'model_label' => 'サーバー',
     'model_label_plural' => 'サーバー',
     'no_servers' => 'サーバーがありません',
+    'keep_backups' => 'バックアップを保持',
+    'keep_backups_help' => '完了済みのバックアップを残すと、後から新しいサーバーを作成できます。保持したバックアップは「バックアップ」に表示されます。',
     'no_allocations' => 'ポート割り当てがありません',
     'create' => 'サーバーを作成',
     'ip_address' => 'IP アドレス',

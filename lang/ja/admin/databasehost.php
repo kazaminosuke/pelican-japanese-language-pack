@@ -35,7 +35,11 @@ return [
     'linked_nodes_help' => 'この設定は、選択したノードでサーバーにデータベースを追加する際に、このデータベースホストをデフォルトとして使用する場合にのみ適用されます',
     'connection_error' => 'データベースホストへの接続エラー',
     'no_database_hosts' => 'データベースホストが存在しません',
+    'no_databases' => 'データベースがありません',
     'no_nodes' => 'ノードが存在しません',
+    'other_nodes' => 'ほかに :count 台のノード|ほかに :count 台のノード',
+    'also_linked_to' => 'ほかに :count 台のノードと関連付けられています|ほかに :count 台のノードと関連付けられています',
+    'nodes' => 'ノード',
     'delete_help' => 'このデータベースホストには既にデータベースが存在します',
     'unlimited' => '無制限',
     'anywhere' => 'どこからでも',
@@ -45,8 +49,6 @@ return [
     'rotated' => 'パスワードが更新されました',
     'rotate_error' => 'パスワードの更新に失敗しました',
     'databases' => 'データベース',
-    'no_databases' => 'データベースがありません',
-    'nodes' => 'ノード',
 
     'setup' => [
         'preparations' => '準備',
@@ -63,14 +65,14 @@ return [
         'cli_exit' => '<code>exit</code>を使用してmysqlを終了してください',
         'external_access' => '外部のアクセス',
         'allow_external_access' => '
-                                    <p>サーバーが接続できるようにするため、このMySQLインスタンスへの外部アクセスを許可する必要があります。</p>
+                                    <p>Chances are you\'ll need to allow external access to this MySQL instance in order to allow servers to connect to it.</p>
                                     <br>
-                                    <p>設定するには <code>my.cnf</code> を開いてください(OSやインストール方法によって場所が異なります。<code>find /etc -iname my.cnf</code> で見つけることができます）。</p>
+                                    <p>To do this, open <code>my.cnf</code>, which varies in location depending on your OS and how MySQL was installed. You can type find <code>/etc -iname my.cnf</code> to locate it.</p>
                                     <br>
-                                    <p><code>my.cnf</code> を開き、ファイルの末尾に以下を追加して保存してください:<br>
+                                    <p>Open <code>my.cnf</code>, add text below to the bottom of the file and save it:<br>
                                     <code>[mysqld]<br>bind-address=0.0.0.0</code></p>
                                     <br>
-                                    <p>MySQL/MariaDBを再起動して変更を適用してください。これによりすべてのインターフェースからの接続が許可されます。ファイアウォールでMySQLポート(デフォルト3306)を開放することを忘れないでください。</p>
+                                    <p>Restart MySQL/ MariaDB to apply these changes. This will override the default MySQL configuration, which by default will only accept requests from localhost. Updating this will allow connections on all interfaces, and thus, external connections. Make sure to allow the MySQL port (default 3306) in your firewall.</p>
                                 ',
     ],
 ];
